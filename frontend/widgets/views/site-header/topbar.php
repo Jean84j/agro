@@ -145,7 +145,6 @@ $urlImgFlagRu = '/images/languages/language-RU.png';
                             <span style="color: white; font-weight: bold">
                             <?= $status ?>
                             </span>
-
                         </button>
                     </div>
                 </div>
