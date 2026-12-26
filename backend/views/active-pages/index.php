@@ -117,11 +117,21 @@ $ipAddress = Yii::$app->request->getUserIP();
                             'label' => 'Откуда',
                             'format' => 'raw',
                             'value' => function ($model) {
+
+                                $srsltid = ' + 👿';
+                                $rawUrl = (string) $model->url_page;
+                                $query = parse_url($rawUrl, PHP_URL_QUERY) ?? $rawUrl;
+                                parse_str($query, $params);
+
+                                if (isset($params['srsltid'])) {
+                                    $srsltid = ' + 😀';
+                                }
+
                                 $url = Html::encode($model->getClearUrl($model->client_from));
 
                                 return match (true) {
                                     $url === 'https://www.google.com/' =>
-                                    '<i class="fab fa-google google-multicolor-icon"></i>',
+                                    '<i class="fab fa-google google-multicolor-icon"></i>' . $srsltid,
 
                                     $url === 'android-app://com.google.android.googlequicksearchbox/' =>
                                     '<i class="fab fa-android google-multicolor-icon"></i>',
@@ -139,7 +149,7 @@ $ipAddress = Yii::$app->request->getUserIP();
                                     '<i class="fab fa-facebook facebook-multicolor-icon"></i>',
 
                                     str_contains($url, 'https://www.google.com/url') =>
-                                    '<i class="fab fa-apple google-apple-multicolor-icon"></i>',
+                                    '<i class="fab fa-apple google-apple-multicolor-icon"></i>' . $srsltid,
 
                                     default => $url,
                                 };
