@@ -608,16 +608,30 @@ class XController extends Controller
         return $refers[array_rand($refers)];
     }
 
+
     public function actionSrsltid()
     {
-        $urls = ActivePages::find()->select(['url_page', 'client_from'])->all();
-        $i = 0;
-        foreach ($urls as $url) {
-            if (str_contains($url->client_from, 'google.com') && !str_contains($url->url_page, 'srsltid'))
-//                Console::output("\t\n $i ❌ $url->client_from");
+        $query = ActivePages::find()->select(['id', 'url_page', 'client_from']);
+        $i = 1;
+        $ids = [];
+
+        foreach ($query->each(500) as $url) {
+            if (
+                str_contains((string) $url->client_from, 'google.com')
+                && !str_contains((string) $url->url_page, 'srsltid')
+            ) {
+                $ids[] = $url->id;
+            }
+        }
+
+        foreach ($ids as $id) {
+            Console::output("\t $i без метки $id");
             $i++;
         }
-        Console::output("\t\n без метки $i");
+
+        if ($ids) {
+            ActivePages::deleteAll(['id' => $ids]);
+        }
     }
 
 }
