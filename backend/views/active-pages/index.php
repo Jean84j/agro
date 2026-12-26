@@ -137,7 +137,7 @@ $ipAddress = Yii::$app->request->getUserIP();
                                     '<i class="fab fa-android google-multicolor-icon"></i>',
 
                                     $url === 'https://www.google.com.ua/' =>
-                                    '<i class="fab fa-google google-gradient-icon"></i>',
+                                    '<i class="fab fa-google google-gradient-icon"></i>' . $srsltid,
 
                                     $url === 'https://www.bing.com/' =>
                                     '<i class="fab fa-microsoft microsoft-multicolor-icon"></i>',
